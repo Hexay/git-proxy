@@ -73,6 +73,7 @@ const initMockPushProcessors = () => {
     gitleaks: collectibleFn(),
     clearBareClone: nonCollectibleFn(),
     scanDiff: collectibleFn(),
+    scanCommits: collectibleFn(),
     blockForAuth: nonCollectibleFn(),
   };
 };

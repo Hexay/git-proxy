@@ -50,7 +50,10 @@ vi.mock('node:child_process', async (importOriginal) => {
   };
 });
 
-vi.mock('../../src/proxy/processors/push-action/git-operations', () => ({
+vi.mock('../../src/proxy/processors/push-action/git-operations', async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import('../../src/proxy/processors/push-action/git-operations')
+  >()),
   checkGitVersion: vi.fn(),
 }));
 

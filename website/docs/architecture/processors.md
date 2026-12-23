@@ -234,6 +234,14 @@ Note that invalid regex patterns will throw an error during proxy startup. These
 
 Source: [/src/proxy/processors/push-action/scanDiff.ts](https://github.com/finos/git-proxy/blob/main/src/proxy/processors/push-action/scanDiff.ts)
 
+## `scanCommits`
+
+Applies the `commitConfig.diff.block` rules of [`scanDiff`](#scandiff) to every commit that the push adds to the remote, including the commits of merged side branches. `scanDiff` only sees the difference between the start and the end of the push, so it misses content that one commit adds and a later one removes.
+
+If a commit contains a violation, or if Git cannot determine which commits to scan, the push is blocked. The step does nothing when no rules are configured. Requires Git 2.31 or later on the GitProxy host.
+
+Source: [/src/proxy/processors/push-action/scanCommits.ts](https://github.com/finos/git-proxy/blob/main/src/proxy/processors/push-action/scanCommits.ts)
+
 ## `blockForAuth`
 
 This action appends a message to be displayed after all the processors have finished on a pre-approval push.

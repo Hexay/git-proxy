@@ -19,6 +19,8 @@ import fs from 'fs';
 import os from 'os';
 import path from 'path';
 
+import { Action } from '../../actions';
+
 /**
  * Git operations using native git commands
  */
@@ -331,6 +333,21 @@ export async function gitLines(
   }
   return result.stdout.toString().split('\n').filter(Boolean);
 }
+
+/**
+ * `git log` options that select every commit this push adds to the remote.
+ *
+ * Does not use action.commitFrom: for a new branch it is derived from the pack order,
+ * which the client controls, so it can be one of the pushed commits.
+ */
+export const pushedCommitsLogOptions = ({ commitTo, branch }: Action): string[] => [
+  // without --first-parent, so that the commits of merged side branches are scanned too
+  '--diff-merges=first-parent',
+  `${commitTo}`,
+  '--not',
+  // writePack updates the pushed ref, so only exclude refs that this push cannot have moved
+  branch?.startsWith('refs/heads/') ? '--remotes=origin' : '--branches',
+];
 
 /**
  * The commits stored in a pack of the repository, read from its .idx file

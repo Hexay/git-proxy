@@ -22,7 +22,7 @@ import { Request } from 'express';
 import { Action, Step } from '../../actions';
 import { getAPIs } from '../../../config';
 import { handleErrorAndLogInStep } from '../../../utils/errors';
-import { checkGitVersion } from './git-operations';
+import { checkGitVersion, pushedCommitsLogOptions } from './git-operations';
 const EXIT_CODE = 99;
 
 function runCommand(
@@ -133,21 +133,6 @@ const getPluginConfig = async (): Promise<ConfigOptions> => {
   };
 };
 
-/**
- * `git log` options that select every commit this push adds to the remote.
- *
- * Does not use action.commitFrom: for a new branch it is derived from the pack order,
- * which the client controls, so it can be one of the pushed commits.
- */
-const getLogOptions = ({ commitTo, branch }: Action): string[] => [
-  // without --first-parent, so that the commits of merged side branches are scanned too
-  '--diff-merges=first-parent',
-  `${commitTo}`,
-  '--not',
-  // writePack updates the pushed ref, so only exclude refs that this push cannot have moved
-  branch?.startsWith('refs/heads/') ? '--remotes=origin' : '--branches',
-];
-
 const exec = async (_req: Request, action: Action): Promise<Action> => {
   const step = new Step('gitleaks');
 
@@ -175,7 +160,7 @@ const exec = async (_req: Request, action: Action): Promise<Action> => {
   }
 
   const workingDir = `${action.proxyGitPath}/${action.repoName}`;
-  const logOptions = getLogOptions(action);
+  const logOptions = pushedCommitsLogOptions(action);
   step.log(`Scanning with gitleaks: git log ${logOptions.join(' ')} in ${workingDir}`);
 
   try {

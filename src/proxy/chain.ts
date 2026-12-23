@@ -51,6 +51,7 @@ const branchPushChainElements: ChainElement[] = [
   PushPhase.AFTER_DIFF,
   proc.push.gitleaks,
   proc.push.scanDiff,
+  proc.push.scanCommits,
   PushPhase.BEFORE_APPROVAL,
   proc.push.blockForAuth,
 ];
@@ -118,6 +119,7 @@ const stepProgressLabels: Record<string, string> = {
   'getDiff.exec': 'Computing diff',
   'gitleaks.exec': 'Scanning for secrets',
   'scanDiff.exec': 'Scanning diff contents',
+  'scanCommits.exec': 'Scanning each commit',
   'blockForAuth.exec': 'Requesting approval',
 };
 

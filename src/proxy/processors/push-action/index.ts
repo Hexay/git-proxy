@@ -23,6 +23,7 @@ import { exec as getDiff } from './getDiff';
 import { exec as checkHiddenCommits } from './checkHiddenCommits';
 import { exec as gitleaks } from './gitleaks';
 import { exec as scanDiff } from './scanDiff';
+import { exec as scanCommits } from './scanCommits';
 import { exec as blockForAuth } from './blockForAuth';
 import { exec as checkIfWaitingAuth } from './checkIfWaitingAuth';
 import { exec as checkMessages } from './checkMessages';
@@ -41,6 +42,7 @@ export {
   checkHiddenCommits,
   gitleaks,
   scanDiff,
+  scanCommits,
   blockForAuth,
   checkIfWaitingAuth,
   checkMessages,

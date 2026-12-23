@@ -89,6 +89,7 @@ Executed when a user makes a `git push` to GitProxy. These are the actions in `p
 - [`getDiff`](processors.md#getdiff)
 - [`gitleaks`](processors.md#gitleaks)
 - [`scanDiff`](processors.md#scandiff)
+- [`scanCommits`](processors.md#scancommits)
 - [`blockForAuth`](processors.md#blockforauth)
 
 #### Pull action chain
